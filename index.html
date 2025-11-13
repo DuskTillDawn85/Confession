@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>忏悔书</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        padding: 0 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue",
+          Arial, sans-serif;
+        line-height: 1.7;
+        background: #fff;
+        color: #222;
+      }
+      .container {
+        max-width: 720px;
+        margin: 40px auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 22px;
+      }
+      .letter {
+        position: relative;
+        padding: 16px;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        overflow: hidden;
+      }
+      .letter.collapsed::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 96px;
+        background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,1));
+        pointer-events: none;
+      }
+      .preview { display: inline; }
+      .rest { display: inline; }
+      .letter.collapsed .rest { display: none; }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 12px;
+      }
+      button#expandBtn {
+        appearance: none;
+        border: 1px solid #d0d0d0;
+        background: #fff;
+        color: #222;
+        padding: 8px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      button#expandBtn:hover { border-color: #aaa; }
+      button#expandBtn:active { background: #f4f4f4; }
+
+      .kfc {
+        margin-top: 16px;
+        text-align: center;
+      }
+      .kfc img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+      .replaced-img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        display: block;
+        margin: 8px auto 0;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background: #0b0b0b; color: #eaeaea; }
+        .letter { background: #111; border-color: #222; box-shadow: none; }
+        .letter.collapsed::after {
+          background: linear-gradient(to bottom, rgba(17,17,17,0), rgba(17,17,17,1));
+        }
+        button#expandBtn { background: #161616; color: #eaeaea; border-color: #333; }
+        button#expandBtn:hover { border-color: #555; }
+        button#expandBtn:active { background: #1c1c1c; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>忏悔书</h1>
+      <div class="letter collapsed" id="letter">
+        <span class="preview" id="preview"></span><span class="rest" id="rest"></span>
+      </div>
+      <div class="actions">
+        <button id="expandBtn">点击展开</button>
+      </div>
+      <div class="kfc" id="kfc" style="display:none;">
+        <img src="./Snipaste_2025-11-13_11-35-32.png" alt="肯德基疯狂星期四" />
+      </div>
+    </div>
+
+    <script>
+      // 忏悔书正文（约300字）
+      const fullText = `亲爱的鸽鸽与各位好友：\n\n我怀着沉重与不安写下这封忏悔书。昨晚打球时，我在争抢高球的瞬间判断失误，挥拍过猛，意外击中你的头部，造成了让人心惊的“爆头”。当下我没有马上冷静处理，也没有第一时间全面检查你的伤势，只顾着慌乱和自责，这都是我的过错。\n\n回到家后，我越来越后怕：安全意识薄弱、动作不收、沟通不够，都是我需要反省的地方。运动本该带来快乐与健康，而我的鲁莽却给你带来了痛与担忧。我已主动联系队友与场馆，愿承担检查、医疗与陪护的全部安排；后续训练中我将严格遵守安全规则，减速让位、提前提醒、控制挥拍力度，杜绝类似情况再次发生。也请你给我一次改正的机会，我会用行动证明诚意。`;
+
+      // 截断为前200字与余下内容
+      const cutoff = 200;
+      const previewText = fullText.slice(0, cutoff);
+      const restText = fullText.slice(cutoff);
+
+      const previewEl = document.getElementById('preview');
+      const restEl = document.getElementById('rest');
+      const letterEl = document.getElementById('letter');
+      const btn = document.getElementById('expandBtn');
+      const kfcEl = document.getElementById('kfc');
+
+      previewEl.textContent = previewText;
+      restEl.textContent = restText;
+
+      btn.addEventListener('click', () => {
+        // 点击后直接替换整段文字为图片
+        letterEl.classList.remove('collapsed');
+        letterEl.innerHTML = '<img src="./Snipaste_2025-11-13_11-35-32.png" alt="肯德基疯狂星期四" class="replaced-img" />';
+        btn.style.display = 'none';
+      });
+    </script>
+  </body>
+  </html>
